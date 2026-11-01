@@ -9,6 +9,64 @@
 Секции 2.5.7 и новее — исходные release notes; 3.0.0 дополнена по истории
 коммитов. Даты — по датам тегов.
 
+## 3.2.3 — 2026-11-01
+
+### Русский
+
+- Проверка готовности локального порта использует реальный `listen` из
+  конфигурации, поэтому PROXY-профили с `127.x.x.x`, LAN-адресом или wildcard
+  больше не падают с ошибкой «Local proxy did not start».
+- Поддержка SOCKS/HTTP/mixed-инбаундов с логином и паролем: в ручной настройке
+  показываются учётные данные и кнопка копирования, Telegram получает
+  SOCKS5-ссылку с логином и паролем. Системный и автоматический прокси для
+  таких инбаундов отключаются, потому что Android не передаёт учётные данные;
+  диагностика сообщает `skip`, а не ошибку.
+- Служебный API ядра больше не занимает фиксированный порт 10085: он слушает
+  случайный `127.x.x.x` и порт, не пересекающийся с портами инбаундов. Адрес
+  публикуется в `cache/api.addr`, `api.port` оставлен для совместимости.
+- Сгенерированные теги серверов привязаны к профилю (`mon-<код>-<имя>`):
+  одинаковые имена серверов в разных профилях больше не конфликтуют. Старые
+  теги `mon-NN` и пользовательские `mon*` продолжают работать.
+- Wildcard-listen (`0.0.0.0`, `::`, `*`, пустой) приводится к `127.0.0.1` для
+  системного прокси, диагностики и ручной настройки. Явный IPv6-адрес остаётся
+  доступен только для ручной настройки.
+- Кнопка «Настроить Telegram» открывает SOCKS5-диалог Telegram. Если
+  SOCKS-входа нет, Telegram не установлен или в конфиге нет учётных данных,
+  показывается пояснение.
+- Активный профиль в интерфейсе синхронизируется с фактически подключённым
+  профилем после переключения через API, восстановления или из другого
+  процесса.
+- Релизные APK больше не содержат 32-битный x86, который нужен только
+  эмулятору; ARM и x86_64 сохранены. APK стал примерно на 47 MB меньше.
+
+### English
+
+- The local port readiness probe now uses the configured `listen` address, so
+  PROXY profiles with `127.x.x.x`, a LAN address or a wildcard no longer fail
+  with "Local proxy did not start".
+- SOCKS/HTTP/mixed inbounds with a username and password are supported: the
+  manual setup card shows the credentials and a copy button, and the Telegram
+  shortcut carries them in the SOCKS5 link. System and automatic proxy are
+  disabled for such inbounds because Android cannot send credentials;
+  diagnostics reports `skip` instead of an error.
+- The core stats API no longer takes the fixed port 10085: it listens on a
+  random `127.x.x.x` address and a port that does not collide with inbound
+  ports. The endpoint is published in `cache/api.addr`; `api.port` is kept for
+  compatibility.
+- Generated server tags are scoped to the profile (`mon-<code>-<name>`), so
+  identical server names in different profiles no longer conflict. Legacy
+  `mon-NN` tags and user `mon*` outbounds keep working.
+- Wildcard listens (`0.0.0.0`, `::`, `*`, blank) map to `127.0.0.1` for the
+  system proxy, diagnostics and manual setup. An explicit IPv6 address remains
+  available for manual setup only.
+- The "Set up Telegram" button opens Telegram's SOCKS5 dialog. If there is no
+  SOCKS inbound, Telegram is not installed or the config has no credentials,
+  the app shows an explanation.
+- The active profile in the UI is synced with the profile that is actually
+  connected after a switch through the API, a restore or another process.
+- Release APKs no longer include 32-bit x86, which is only needed by the
+  emulator; ARM and x86_64 are kept. The APK is about 47 MB smaller.
+
 ## 3.2.2 — 2026-10-30
 
 ### Русский

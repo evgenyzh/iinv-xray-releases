@@ -19,18 +19,18 @@ IINV — Android-клиент для Xray. Работает с вашей под
 [все релизы](https://github.com/evgenyzh/iinv-xray-releases/releases)
 
 <!-- latest:start -->
-**Последний релиз / Latest release:** [IINV 3.2.2](https://github.com/evgenyzh/iinv-xray-releases/releases/tag/v3.2.2) · 2026-10-30
+**Последний релиз / Latest release:** [IINV 3.2.3](https://github.com/evgenyzh/iinv-xray-releases/releases/tag/v3.2.3) · 2026-11-01
 
 | Вариант | Файл | Размер |
 |:--|:--|--:|
-| Full · TUN + proxy | [`iinv-v3.2.2.apk`](https://github.com/evgenyzh/iinv-xray-releases/releases/download/v3.2.2/iinv-v3.2.2.apk) | 140.2 MB |
-| Lite · proxy only | [`iinv-lite-v3.2.2.apk`](https://github.com/evgenyzh/iinv-xray-releases/releases/download/v3.2.2/iinv-lite-v3.2.2.apk) | 140.1 MB |
+| Full · TUN + proxy | [`iinv-v3.2.3.apk`](https://github.com/evgenyzh/iinv-xray-releases/releases/download/v3.2.3/iinv-v3.2.3.apk) | 140.2 MB |
+| Lite · proxy only | [`iinv-lite-v3.2.3.apk`](https://github.com/evgenyzh/iinv-xray-releases/releases/download/v3.2.3/iinv-lite-v3.2.3.apk) | 140.1 MB |
 
 SHA-256:
 
 ```text
-f089a7923b629dbca2983bc6b01333520e3c1681350ad28bdc048e75c36de9e4  iinv-v3.2.2.apk
-601502b28821909f1acfccf5be0f6bf243b98bb29effa17b762bc66049e80313  iinv-lite-v3.2.2.apk
+f27bced2986f09744d25fe3817ee80bc474329fac9ef05baf597dbef8cc37c8c  iinv-v3.2.3.apk
+3fe8d0bf2113df514391e879647a220764cee03d141557ddaf5660c82d5ac58d  iinv-lite-v3.2.3.apk
 ```
 <!-- latest:end -->
 
