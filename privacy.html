@@ -25,11 +25,11 @@
 <body>
 
 <h1>Политика конфиденциальности приложения IINV</h1>
-<p class="muted">Дата последнего обновления: 15 октября 2026 г.<br>
+<p class="muted">Дата последнего обновления: 19 ноября 2026 г.<br>
 Контакт: <a href="mailto:evgenyzh@gmail.com">evgenyzh@gmail.com</a></p>
 
 <h2>Коротко</h2>
-<p>Приложение IINV — локальный прокси-клиент. Приложение <strong>не собирает персональные данные</strong>,
+<p>Приложение IINV — локальный прокси/VPN-клиент. Приложение <strong>не собирает персональные данные</strong>,
 не использует аналитику, рекламу и трекеры, не передаёт данные третьим лицам и не имеет собственных
 серверов. Все настройки и журналы хранятся только на вашем устройстве.</p>
 
@@ -68,7 +68,16 @@
       соединение (по вашему выбору).</li>
   <li><strong>WRITE_SECURE_SETTINGS</strong> (необязательно, выдаётся только вручную через ADB) —
       автоматическая настройка системного прокси. Без него приложение полностью работоспособно.</li>
+  <li><strong>VPN (VpnService)</strong> — в VPN-сборке приложение создаёт системный туннель к
+      серверу, который вы указали. Разрешение системы запрашивается при первом подключении;
+      туннель включается и выключается только по вашей команде.</li>
 </ul>
+
+<h3>VPN-туннель</h3>
+<p>В VPN-сборке приложение использует Android <code>VpnService</code>, чтобы направить трафик
+устройства на сервер, выбранный вами. Приложение не предоставляет VPN-серверы, не собирает и не
+передаёт разработчику содержимое трафика, историю посещений и DNS-запросы. Как и в режиме прокси,
+разработчик не видит и не хранит ваш трафик.</p>
 
 <h2>Сторонние сервисы</h2>
 <p>Приложение не содержит рекламных и аналитических SDK. Загружаемые конфигурации и геоданные
@@ -88,11 +97,11 @@
 <hr>
 
 <h1 id="en">IINV Privacy Policy</h1>
-<p class="muted">Last updated: October 15, 2026<br>
+<p class="muted">Last updated: November 19, 2026<br>
 Contact: <a href="mailto:evgenyzh@gmail.com">evgenyzh@gmail.com</a></p>
 
 <h2>Summary</h2>
-<p>IINV is a local proxy client. The app <strong>does not collect personal data</strong>, contains no
+<p>IINV is a local proxy/VPN client. The app <strong>does not collect personal data</strong>, contains no
 analytics, ads or trackers, does not share data with third parties and operates no servers of its own.
 All settings and logs are stored on your device only.</p>
 
@@ -131,7 +140,16 @@ configuration and can be disabled in it.</p>
       connection (your choice).</li>
   <li><strong>WRITE_SECURE_SETTINGS</strong> (optional, granted manually via ADB only) — automatic
       system proxy setup. The app is fully functional without it.</li>
+  <li><strong>VPN (VpnService)</strong> — in the VPN build the app creates a system tunnel to the
+      server you configured. The system permission is requested on the first connection; the tunnel
+      is started and stopped only by your command.</li>
 </ul>
+
+<h3>VPN tunnel</h3>
+<p>In the VPN build the app uses Android <code>VpnService</code> to route device traffic to the server
+you choose. The app does not operate VPN servers and does not collect or transmit traffic contents,
+browsing history or DNS queries to the developer. As in proxy mode, the developer does not see or
+store your traffic.</p>
 
 <h2>Third-party services</h2>
 <p>The app contains no advertising or analytics SDKs. Configurations and geo data come from servers
