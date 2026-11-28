@@ -1,18 +1,18 @@
 {
-  "version": "3.2.3",
-  "versionCode": 30203,
-  "publishedAt": "2026-11-01",
-  "releaseUrl": "https://github.com/evgenyzh/iinv-xray-releases/releases/tag/v3.2.3",
+  "version": "3.2.4",
+  "versionCode": 30204,
+  "publishedAt": "2026-11-29",
+  "releaseUrl": "https://github.com/evgenyzh/iinv-xray-releases/releases/tag/v3.2.4",
   "assets": {
     "full": {
-      "name": "iinv-v3.2.3.apk",
-      "size": 146962593,
-      "sha256": "f27bced2986f09744d25fe3817ee80bc474329fac9ef05baf597dbef8cc37c8c"
+      "name": "iinv-v3.2.4.apk",
+      "size": 148375777,
+      "sha256": "bd7ac12b590621509f0d61fb550319943ef21630784a5ad3b4f4179cc1b10175"
     },
     "lite": {
-      "name": "iinv-lite-v3.2.3.apk",
-      "size": 146917953,
-      "sha256": "3fe8d0bf2113df514391e879647a220764cee03d141557ddaf5660c82d5ac58d"
+      "name": "iinv-lite-v3.2.4.apk",
+      "size": 148347529,
+      "sha256": "7a500158370c13927d50d62ca3d648e3f1c373a5f7b1b0a1d4a07c7e8643c55e"
     }
   }
 }

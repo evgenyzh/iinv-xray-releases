@@ -9,6 +9,46 @@
 Секции 2.5.7 и новее — исходные release notes; 3.0.0 дополнена по истории
 коммитов. Даты — по датам тегов.
 
+## 3.2.4 — 2026-11-29
+
+### Русский
+
+- Активный профиль выбирается автоматически: приложение сохраняет текущий
+  выбор, а если он пропал — берёт последний добавленный профиль. Правило
+  работает при запуске, создании первого профиля, удалении активного профиля
+  (с приоритетом подключённого) и импорте резервной копии.
+- Ядро обновлено до Xray 26.11.9 (libxray `v1.261109.0`): MPTCP-усиление
+  26.10.31 и отпечаток Chrome 155.
+- Подписки запрашиваются с `User-Agent: IINV/<версия>/android`, чтобы панели
+  отдавали полный JSON с routing и balancer. В настройках можно отключить
+  заголовок или задать свой; если ответ не похож на рабочий конфиг, приложение
+  повторяет запрос с `?format=json`.
+- Launcher-иконка следует стилю: Strict получает чёрно-белую иконку, Techno
+  сохраняет бирюзовую/зелёную. Переключение не требует перезапуска.
+- Сообщение «Конфиг обновлён» больше не зависает на главном экране: оно
+  локализовано, скрывается кнопкой, а успешное применение исчезает само.
+  Ошибки остаются до закрытия. Применение из экрана профиля показывает статус
+  на месте и не создаёт глобальную плашку.
+
+### English
+
+- The active profile is selected automatically: the current choice is kept, and
+  if it is gone the app picks the most recently added profile. This applies on
+  startup, when the first profile is created, after deleting the active profile
+  (preferring the running one) and after importing a backup.
+- The core is updated to Xray 26.11.9 (libxray `v1.261109.0`): the 26.10.31
+  MPTCP hardening and the Chrome 155 fingerprint.
+- Subscriptions are requested with `User-Agent: IINV/<version>/android` so
+  panels return the full JSON with routing and balancer. Settings can disable
+  the header or set a custom value; if the response is not a usable config, the
+  app retries with `?format=json`.
+- The launcher icon follows the style: Strict gets a black-and-white icon,
+  Techno keeps the teal/green one. Switching does not require a restart.
+- The "Config updated" notice no longer sticks on Home: it is localized, has a
+  Dismiss button, and a successful apply hides itself. Errors stay until
+  dismissed. Applying from the profile screen reports status in place and does
+  not post a global notice.
+
 ## 3.2.3 — 2026-11-01
 
 ### Русский
