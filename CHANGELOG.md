@@ -9,6 +9,77 @@
 Секции 2.5.7 и новее — исходные release notes; 3.0.0 дополнена по истории
 коммитов. Даты — по датам тегов.
 
+## 3.3.0 — 2026-11-29
+
+### Русский
+
+- Подписки из сторонних панелей: identity выбирается в профиле — IINV, Happ,
+  INCY, свой User-Agent или без него. Happ/INCY отправляют сгенерированный
+  приложением `x-hwid` и общие заголовки устройства; `ANDROID_ID` не
+  используется, HWID можно переопределить. Прежняя глобальная настройка UA
+  удалена и один раз перенесена в профили.
+- Понимаем форматы, которые реально отдают панели: обычные и base64-ссылки,
+  полный Xray JSON, JSON-массивы Happ/V2Box, ссылки вместе с профилем
+  маршрутизации Happ/INCY (включая удалённые профили). `?format=json`
+  запрашивается автоматически, ответы ограничены 2 МиБ, редиректы только по
+  HTTPS.
+- Провайдерский routing и DNS сохраняются: `GlobalProxy`, `RouteOrder`,
+  DoH/DoU/DoT, балансировщик `leastLoadALL`, `observatory`. Inbounds
+  заменяются на канонические TUN/SOCKS, внешние listeners принудительно
+  loopback, неподдерживаемые протоколы отбрасываются с предупреждением.
+- Геодата провайдера скачивается по manifest из подписки (schema 1, `sha256`,
+  категории, `.dat.gz`), проверяется и подключается через `ext:` только для
+  тегов, которые в ней есть. Ошибка геодаты видна в профиле и диагностике;
+  импорт продолжается с глобальным источником, если он покрывает теги.
+- Встроенная геодата по умолчанию — Loyalsoldier. Она скачивается по
+  требованию, только когда конфигу нужны глобальные теги, и не подменяет
+  источник, выбранный пользователем. Старый источник IINV больше не встроен;
+  у обновлённых установок уже скачанный источник продолжает работать.
+- В профиле появилась проверка совместимости: приложение показывает, что
+  отдаёт провайдер, и предлагает Happ/INCY только после подтверждения — это
+  может занять слот устройства у провайдера.
+- Диагностика: identity, формат подписки, число серверов, пропущенных и
+  удалённых, правила routing, балансировщики, DNS-серверы и протоколы, версия
+  и теги геодаты провайдера. Без URL, токенов и HWID.
+- Сохранённые JSON-подписки нормализуются один раз, поэтому первый refresh
+  после обновления не считается изменением конфига. `geosite:ru-blocked`
+  убран из стандартного link-шаблона; старые профили со стандартным шаблоном
+  мигрируются автоматически.
+
+### English
+
+- Third-party subscriptions: the identity is per profile — IINV, Happ, INCY,
+  a custom User-Agent or none. Happ/INCY send an app-generated `x-hwid` and
+  generic device headers; `ANDROID_ID` is never used, and the HWID can be
+  overridden. The old global UA setting is removed and migrated into profiles.
+- The formats panels actually serve are supported: plain and base64 links,
+  complete Xray JSON, Happ/V2Box JSON arrays, and links plus a Happ/INCY routing
+  profile (including remote profiles). `?format=json` is retried automatically,
+  responses are limited to 2 MiB, and redirects stay on HTTPS.
+- Provider routing and DNS are preserved: `GlobalProxy`, `RouteOrder`,
+  DoH/DoU/DoT, the `leastLoadALL` balancer and `observatory`. Inbounds are
+  replaced with canonical TUN/SOCKS ones, external listeners are forced to
+  loopback, and unsupported protocols are dropped with a warning.
+- Provider geodata is downloaded from the subscription manifest (schema 1,
+  `sha256`, categories, `.dat.gz`), verified, and applied through `ext:` only
+  for tags it contains. A geodata failure is visible in the profile and
+  diagnostics; the import continues with the global source when it covers the
+  tags.
+- The built-in default geodata is Loyalsoldier. It is downloaded on demand, only
+  when a config needs global tags, and never replaces a user-selected source.
+  The old IINV source is no longer built in; an upgraded install keeps its
+  already downloaded source working.
+- The profile now has a compatibility probe: it shows what the provider serves
+  and offers Happ/INCY only after confirmation, because that may occupy a
+  provider device slot.
+- Diagnostics include identity, subscription format, server/skipped/removed
+  counts, routing rules, balancers, DNS servers and protocols, and the provider
+  geodata version and tags. No URLs, tokens or HWIDs.
+- Stored JSON subscriptions are normalized once, so the first refresh after the
+  upgrade is not reported as a config change. `geosite:ru-blocked` is removed
+  from the default link template; old profiles using the default template are
+  migrated automatically.
+
 ## 3.2.4 — 2026-11-29
 
 ### Русский
