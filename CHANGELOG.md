@@ -9,6 +9,34 @@
 Секции 2.5.7 и новее — исходные release notes; 3.0.0 дополнена по истории
 коммитов. Даты — по датам тегов.
 
+## 3.3.1 — 2026-11-29
+
+### Русский
+
+- На экране «Гео» появились карточки геодаты подписок: профиль, версия,
+  число `geoip`/`geosite`, размер и дата. Они read-only и удаляются вместе с
+  профилем.
+- Любой глобальный источник теперь можно удалить, включая Loyalsoldier. Если
+  после удаления глобальных тегов не хватает, Loyalsoldier скачивается заново
+  как fallback; если другой источник покрывает теги, ничего не качается.
+  На карточке видно, покрывает ли источник все глобальные теги.
+- `?format=json` теперь запрашивается и для обычного списка ссылок, если UA
+  отключён или задан свой — иначе терялись routing и геодата.
+- `geodata` извлекается и из первого конфига в JSON-массиве подписки.
+
+### English
+
+- The Geo screen now shows subscription geodata cards: profile, version,
+  `geoip`/`geosite` counts, size and date. They are read-only and are removed
+  with the profile.
+- Any global source can now be deleted, including Loyalsoldier. If global tags
+  are still needed afterwards, Loyalsoldier is downloaded again as a fallback;
+  if another source covers them, nothing is downloaded. The card shows whether
+  the source covers all global tags.
+- `?format=json` is now retried for a plain link list when the UA is disabled or
+  custom, so routing and geodata are not lost.
+- `geodata` is extracted from the first config in a subscription JSON array.
+
 ## 3.3.0 — 2026-11-29
 
 ### Русский
