@@ -9,6 +9,32 @@
 Секции 2.5.7 и новее — исходные release notes; 3.0.0 дополнена по истории
 коммитов. Даты — по датам тегов.
 
+## 3.3.2 — 2026-12-09
+
+### Русский
+
+- Исправлено ложное «Гео-данные отсутствуют», когда геодата приходит из
+  подписки и глобальные `geoip.dat`/`geosite.dat` не нужны. Главный экран
+  различает готовые файлы, необходимую загрузку, геодату подписки и случай,
+  когда геодата не требуется.
+- Loyalsoldier и другие глобальные источники больше не скачиваются, если ни
+  одному профилю не нужны глобальные гео-теги, включая плановую проверку
+  обновлений при запуске.
+- На экране «Гео» при пустом списке источников показываются конкретные
+  недостающие теги, а не общее сообщение о покрытии подпиской.
+
+### English
+
+- Fixed the false “Geo data missing” notice when geodata comes from a
+  subscription and the global `geoip.dat`/`geosite.dat` files are not needed.
+  Home now distinguishes ready files, a required download, subscription
+  geodata, and the case where geodata is not needed.
+- Loyalsoldier and other global sources are no longer downloaded when no
+  profile needs global geo tags, including the scheduled update check on
+  startup.
+- The Geo screen now lists the specific missing tags when there is no global
+  source instead of the generic subscription coverage message.
+
 ## 3.3.1 — 2026-11-29
 
 ### Русский
