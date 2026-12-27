@@ -9,6 +9,40 @@
 Секции 2.5.7 и новее — исходные release notes; 3.0.0 дополнена по истории
 коммитов. Даты — по датам тегов.
 
+## 3.4.0 — 2026-12-27
+
+### Русский
+
+- Ядро обновлено до Xray 26.12.22 (libxray `v1.261222.0`): VLESS, VMess,
+  Trojan, Shadowsocks, SOCKS и HTTP outbounds теперь используют flat
+  `settings`. Старые конфиги и шаблоны автоматически переводятся на новый
+  формат при первом запуске.
+- Устаревшие поля конфигурации заменены на актуальные: `blackhole` →
+  `freedom` с блокирующим `firewall`, DNS `nonIPQuery`/`blockTypes` →
+  `rules`, `freedom.domainStrategy` → `streamSettings.sockopt.domainStrategy`.
+- Обновление только геодаты подписки больше не показывается как «Конфиг
+  обновлён»: ночной перезапуск проходит без уведомления и без баннера
+  «Конфигурация изменена».
+- Если sha256 файла геодаты уже совпадает с manifest, файл повторно не
+  скачивается.
+- Уведомления об обновлениях конфигурации локализованы.
+
+### English
+
+- The core is updated to Xray 26.12.22 (libxray `v1.261222.0`): VLESS, VMess,
+  Trojan, Shadowsocks, SOCKS and HTTP outbounds now use flat `settings`.
+  Existing configs and templates are migrated to the new format automatically
+  on first launch.
+- Deprecated config fields are migrated to current syntax: `blackhole` →
+  `freedom` with a blocking `firewall`, DNS `nonIPQuery`/`blockTypes` →
+  `rules`, `freedom.domainStrategy` → `streamSettings.sockopt.domainStrategy`.
+- Subscription geodata-only updates are no longer reported as “Config updated”:
+  the nightly restart is silent and does not show the “Configuration changed”
+  banner.
+- A geodata `.dat` file is not downloaded again when its sha256 already matches
+  the manifest.
+- Config update notifications are now localized.
+
 ## 3.3.2 — 2026-12-09
 
 ### Русский
